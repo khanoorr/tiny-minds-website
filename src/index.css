@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -27,8 +27,8 @@
   --color-brand-red: #d7192f;
   --color-brand-blue: #097c9d;
 
-  --font-display: 'Fredoka', sans-serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-display: "Fredoka", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-float-slow: float 8s ease-in-out infinite;
@@ -56,7 +56,13 @@
   --shadow-card-hover: 0 18px 50px rgba(41, 39, 57, 0.14);
   --nav-height-mobile: 4.5rem;
   --mobile-action-height: 4rem;
-  --hero-bg: linear-gradient(135deg, #fffdf6 0%, #fff1b6 28%, #ffe4e6 54%, #e1f8fd 100%);
+  --hero-bg: linear-gradient(
+    135deg,
+    #fffdf6 0%,
+    #fff1b6 28%,
+    #ffe4e6 54%,
+    #e1f8fd 100%
+  );
   --footer-bg: #25182e;
   --footer-text: rgba(255, 255, 255, 0.72);
   --footer-heading: #ffffff;
@@ -64,6 +70,12 @@
   --whatsapp-bg: #1fb85b;
   --whatsapp-bg-hover: #169e4b;
   --whatsapp-text: #ffffff;
+  --testimonial-bg: linear-gradient(180deg, #fffdf6 0%, #fff6dc 100%);
+  --testimonial-card-bg: rgba(255, 255, 255, 0.86);
+  --testimonial-card-border: rgba(255, 255, 255, 0.72);
+  --testimonial-stat-bg: rgba(255, 255, 255, 0.7);
+  --testimonial-stat-border: rgba(239, 78, 84, 0.12);
+  --testimonial-divider: rgba(37, 24, 46, 0.09);
 }
 
 html.dark {
@@ -95,7 +107,13 @@ html.dark {
   --shadow-soft: 0 18px 48px rgba(0, 0, 0, 0.32);
   --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.28);
   --shadow-card-hover: 0 20px 54px rgba(0, 0, 0, 0.36);
-  --hero-bg: linear-gradient(135deg, #100c18 0%, #251536 35%, #351722 62%, #0f2c37 100%);
+  --hero-bg: linear-gradient(
+    135deg,
+    #100c18 0%,
+    #251536 35%,
+    #351722 62%,
+    #0f2c37 100%
+  );
   --footer-bg: #080b16;
   --footer-text: rgba(255, 248, 239, 0.74);
   --footer-heading: #ffffff;
@@ -103,6 +121,12 @@ html.dark {
   --whatsapp-bg: #22c55e;
   --whatsapp-bg-hover: #16a34a;
   --whatsapp-text: #04130a;
+  --testimonial-bg: linear-gradient(180deg, #0f0c18 0%, #171323 100%);
+  --testimonial-card-bg: rgba(30, 24, 43, 0.86);
+  --testimonial-card-border: rgba(255, 255, 255, 0.12);
+  --testimonial-stat-bg: rgba(35, 28, 50, 0.78);
+  --testimonial-stat-border: rgba(255, 255, 255, 0.1);
+  --testimonial-divider: rgba(255, 248, 239, 0.11);
 }
 
 *,
@@ -215,6 +239,7 @@ h5,
 h6,
 p {
   margin: 0;
+  margin-bottom: 15px;
 }
 
 h1,
@@ -337,6 +362,53 @@ html.dark .glass {
   -webkit-backdrop-filter: blur(16px);
 }
 
+.tm-testimonials {
+  background: var(--testimonial-bg);
+}
+
+.tm-testimonial-stat,
+.tm-testimonial-card {
+  background: var(--testimonial-card-bg);
+  border: 1px solid var(--testimonial-card-border);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.tm-testimonial-stat {
+  background: var(--testimonial-stat-bg);
+  border-color: var(--testimonial-stat-border);
+}
+
+.tm-testimonial-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.tm-testimonial-accent {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.25rem;
+  background: linear-gradient(
+    90deg,
+    var(--color-coral),
+    var(--color-yellow),
+    var(--color-brand-blue),
+    var(--color-mint)
+  );
+}
+
+.tm-testimonial-author {
+  border-color: var(--testimonial-divider);
+}
+
+.tm-testimonials-swiper .swiper-slide {
+  height: auto;
+}
+
+.tm-testimonials-swiper .swiper-pagination {
+  bottom: 0 !important;
+}
+
 .wave-divider {
   width: 100%;
   overflow: hidden;
@@ -448,7 +520,9 @@ html.dark .glass {
 
 @media (max-width: 767px) {
   body {
-    padding-bottom: calc(var(--mobile-action-height) + env(safe-area-inset-bottom));
+    padding-bottom: calc(
+      var(--mobile-action-height) + env(safe-area-inset-bottom)
+    );
   }
 
   .section-padding {
